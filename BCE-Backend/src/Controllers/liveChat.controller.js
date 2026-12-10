@@ -1,15 +1,24 @@
 
 import LiveChat from "../Models/liveChat.model.js";
-import User from "../Models/user.model.js";
+// import User from "../Models/user.model.js";
 
 // Start Live Chat
 export const startLiveChat = async (req, res) => {
   try {
     const userId = req.user._id;
+    const branch = req.body.branch?.trim() || "General";
+
+    if (branch.length > 30) {
+      return res.status(400).json({
+        success: false,
+        message: "Branch name must be 30 characters or fewer",
+      });
+    }
 
     // Check existing active chat
     let liveChat = await LiveChat.findOne({
       userId,
+      branch,
       status: "active",
     });
 
@@ -24,6 +33,7 @@ export const startLiveChat = async (req, res) => {
     // Create new chat
     liveChat = await LiveChat.create({
       userId,
+      branch,
       status: "active",
     });
 
@@ -48,6 +58,7 @@ export const getMyLiveChat = async (req, res) => {
 
     const liveChat = await LiveChat.findOne({
       userId,
+      ...(req.query.branch ? { branch: req.query.branch } : {}),
       status: "active",
     });
 
@@ -113,7 +124,7 @@ export const closeLiveChat = async (req, res) => {
 export const getAllLiveChats = async (req, res) => {
   try {
     const liveChats = await LiveChat.find()
-      .populate("userId", "name email")
+      .populate("userId", "username gmail branch")
       .sort({ createdAt: -1 });
 
     return res.status(200).json({
@@ -136,7 +147,7 @@ export const getLiveChatById = async (req, res) => {
     const { chatId } = req.params;
 
     const liveChat = await LiveChat.findById(chatId)
-      .populate("userId", "name email");
+      .populate("userId", "username gmail branch");
 
     if (!liveChat) {
       return res.status(404).json({
@@ -157,3 +168,92 @@ export const getLiveChatById = async (req, res) => {
     });
   }
 };
+
+export const getLiveChatMessages = async (req, res) => {
+  try {
+    const { chatId } = req.params;
+    const liveChat = await LiveChat.findById(chatId);
+
+    if (!liveChat) {
+      return res.status(404).json({
+        success: false,
+        message: "Live chat not found",
+      });
+    }
+
+    const isOwner = liveChat.userId.equals(req.user._id);
+    if (!isOwner && req.user.role !== "admin") {
+      return res.status(403).json({
+        success: false,
+        message: "You do not have access to this live chat",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      status: liveChat.status,
+      messages: liveChat.messages,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch live chat messages",
+      error: error.message,
+    });
+  }
+};
+
+const addLiveChatMessage = async (req, res, isAdminReply = false) => {
+  try {
+    const { chatId } = req.params;
+    const text = req.body.message?.trim();
+
+    if (!text || text.length > 2000) {
+      return res.status(400).json({
+        success: false,
+        message: "Message must contain 1 to 2000 characters",
+      });
+    }
+
+    const liveChat = await LiveChat.findOne({ _id: chatId, status: "active" });
+    if (!liveChat) {
+      return res.status(404).json({
+        success: false,
+        message: "Active live chat not found",
+      });
+    }
+
+    if (!isAdminReply && !liveChat.userId.equals(req.user._id)) {
+      return res.status(403).json({
+        success: false,
+        message: "You do not have access to this live chat",
+      });
+    }
+
+    liveChat.messages.push({
+      senderId: req.user._id,
+      senderName: req.user.username,
+      senderRole: isAdminReply ? "admin" : "user",
+      text,
+    });
+    await liveChat.save();
+
+    return res.status(201).json({
+      success: true,
+      message: "Message sent",
+      chatMessage: liveChat.messages[liveChat.messages.length - 1],
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Failed to send live chat message",
+      error: error.message,
+    });
+  }
+};
+
+export const sendLiveChatMessage = (req, res) =>
+  addLiveChatMessage(req, res);
+
+export const sendAdminLiveChatMessage = (req, res) =>
+  addLiveChatMessage(req, res, true);

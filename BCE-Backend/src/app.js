@@ -5,6 +5,7 @@ import collegeRoute from "./Routes/college.route.js"
 import reviewRoute from "./Routes/review.route.js"
 import imageRoute from "./Routes/image.route.js"
 import home from "./Routes/home.route.js"
+import liveChatRoute from "./Routes/liveChat.route.js"
 import cookieParser from "cookie-parser"
 import cors from "cors";
 
@@ -26,6 +27,7 @@ app.use("/admin", adminRoute)
 app.use("/college", collegeRoute)
 app.use("/review",reviewRoute)  
 app.use("/image", imageRoute)
+app.use("/live-chat", liveChatRoute)
 
 
 export default app;
