@@ -19,7 +19,7 @@ const ChatLive = () => {
 
   const selectedBranch = branches.find(
     (item) => item.toUpperCase() === id?.toUpperCase()
-  ) || "General";
+  ) || (id ? null : "General");
 
   const startChat = async () => {
     setLoading(true);
@@ -44,11 +44,35 @@ const ChatLive = () => {
   };
 
   useEffect(() => {
-    startChat();
+    if (!selectedBranch) return undefined;
+
+    let active = true;
+
+    api.post("/live-chat/start", { branch: selectedBranch })
+      .then(({ data }) => {
+        if (!active) return;
+        setChat(data.liveChat);
+        setMessages(data.liveChat.messages || []);
+        setChatEnded(false);
+      })
+      .catch((requestError) => {
+        if (!active) return;
+        setAuthRequired(requestError.response?.status === 401);
+        setError(
+          requestError.response?.data?.message || "Could not connect to support. Please try again."
+        );
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [selectedBranch]);
 
   useEffect(() => {
-    if (!chat?._id) return undefined;
+    if (!selectedBranch || !chat?._id) return undefined;
 
     let active = true;
     const fetchMessages = async () => {
@@ -69,7 +93,7 @@ const ChatLive = () => {
       active = false;
       window.clearInterval(intervalId);
     };
-  }, [chat?._id]);
+  }, [chat?._id, selectedBranch]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });

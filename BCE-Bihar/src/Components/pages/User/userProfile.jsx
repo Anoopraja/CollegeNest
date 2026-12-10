@@ -356,7 +356,7 @@ function Profile() {
         </section>
 
         {/* Main Content */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_280px]">
+        <div className="mt-6 grid gap-6 w-auto lg:grid-cols-[1fr_280px]">
 
           {/* Information Section */}
           <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
