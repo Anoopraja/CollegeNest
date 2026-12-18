@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-950 text-slate-400 mt-12 hidden lg:block">
+    <footer className="bg-slate-950 text-slate-400 mt-12 hidden lg:block [content-visibility:auto] [contain-intrinsic-size:0_420px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* ================= MAIN FOOTER ================= */}
@@ -12,7 +12,15 @@ const Footer = () => {
           <div className="col-span-2 sm:col-span-1">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-lg flex items-center justify-center text-white font-bold">
-                <img className="w-full h-full object-cover rounded-2xl" src="logo.jpg" alt="" />
+                <img
+                  className="w-full h-full object-cover rounded-2xl"
+                  src="/logo.jpg"
+                  alt="CollegeNest logo"
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
 
               <div>

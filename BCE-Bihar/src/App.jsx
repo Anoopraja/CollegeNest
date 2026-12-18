@@ -1,25 +1,25 @@
+import { lazy, Suspense } from 'react'
 import Navbar from './Components/Navbar'
 import Footer from './Components/Footer'
-import Hero from './Components/Hero'
-import Community from './Components/pages/Community'
-import Contact from './Components/pages/Contact'
-
-import Colleges from './Components/pages/College'
-import Profile from './Components/pages/User/userProfile'
-import AdminProfile from './Components/pages/User/userAdminProfile'
-
 import { Route, Routes } from 'react-router-dom'
-import Login from './Components/pages/login'
 // import AdminLogin from './Components/pages/AdminLogin'
-import Signup from './Components/pages/signup'
-import CollegeInfo from './Components/pages/Collegeinfo'
-import Counselling from './Components/pages/Councling'
-import ChatLive from './Components/pages/ChatLive'
-import Roadmap from './Components/pages/Roadmap'
-import Syllabus from './Components/pages/Syllabus'
-import Skills from './Components/pages/Skills'
 import ScrollToTop from './scrollTop'
-import WhereToStudy from './Components/pages/WhereToStudy'
+
+const Hero = lazy(() => import('./Components/Hero'))
+const Community = lazy(() => import('./Components/pages/Community'))
+const Contact = lazy(() => import('./Components/pages/Contact'))
+const Colleges = lazy(() => import('./Components/pages/College'))
+const Profile = lazy(() => import('./Components/pages/User/userProfile'))
+const AdminProfile = lazy(() => import('./Components/pages/User/userAdminProfile'))
+const Login = lazy(() => import('./Components/pages/login'))
+const Signup = lazy(() => import('./Components/pages/signup'))
+const CollegeInfo = lazy(() => import('./Components/pages/Collegeinfo'))
+const Counselling = lazy(() => import('./Components/pages/Councling'))
+const ChatLive = lazy(() => import('./Components/pages/ChatLive'))
+const Roadmap = lazy(() => import('./Components/pages/Roadmap'))
+const Syllabus = lazy(() => import('./Components/pages/Syllabus'))
+const Skills = lazy(() => import('./Components/pages/Skills'))
+const WhereToStudy = lazy(() => import('./Components/pages/WhereToStudy'))
 
 
 function App() {
@@ -27,6 +27,7 @@ function App() {
     <>
     <ScrollToTop />
      <Navbar />
+      <Suspense fallback={<div className="min-h-screen bg-white" aria-label="Loading page" />}>
       <Routes>
         <Route path='/user/login' element={<Login />} />
         <Route path='/user/register' element={<Signup />} />
@@ -47,6 +48,7 @@ function App() {
         <Route path='/admin/profile/:id' element={<AdminProfile />} />
         <Route path='/wheretostudy' element={<WhereToStudy />} />
       </Routes>
+      </Suspense>
       <Footer />
     </>
   )
