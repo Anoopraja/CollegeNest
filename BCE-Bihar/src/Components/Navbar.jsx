@@ -163,6 +163,8 @@ const Navbar = () => {
                 className="h-10 hover:opacity-75 hidden lg:block rounded-full"
                 src="https://cdn-icons-png.flaticon.com/512/8345/8345328.png"
                 alt="Profile"
+                loading="lazy"
+                decoding="async"
               />
               {/* // </button> */}
             </NavLink>

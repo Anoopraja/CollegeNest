@@ -319,7 +319,7 @@ const CollegeInfo = () => {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end">
                         <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/30 bg-white shadow-2xl">
                             {college.logo ? (
-                                <img src={college.logo} alt="" className="h-full w-full object-cover" />
+                                <img src={college.logo} alt={`${college.name} logo`} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                             ) : (
                                 <GraduationCap size={40} className="text-slate-400" />
                             )}
@@ -524,14 +524,14 @@ const CollegeInfo = () => {
                     <Heading id="gallery" title="Campus gallery" note={`${images.length + 1} photos`} />
                     <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
                         <figure className="relative break-inside-avoid overflow-hidden rounded-2xl">
-                            <img src={college.image || "/default-college.jpg"} alt={college.name} className="w-full object-cover" />
+                            <img src={college.image || "/default-college.jpg"} alt={college.name} loading="lazy" decoding="async" className="w-full object-cover" />
                             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-sm font-medium text-white">
                                 Main campus
                             </figcaption>
                         </figure>
                         {images.map((item) => (
                             <figure key={item._id} onClick={() => setLightbox(item)} className="group relative cursor-zoom-in break-inside-avoid overflow-hidden rounded-2xl">
-                                <img src={item.imageUrl} alt="College campus" className="w-full object-cover transition duration-500 group-hover:scale-105" />
+                                <img src={item.imageUrl} alt="College campus" loading="lazy" decoding="async" className="w-full object-cover transition duration-500 group-hover:scale-105" />
                                 <div className="absolute inset-0 flex items-end bg-blue-900/0 p-4 opacity-0 transition group-hover:bg-blue-900/30 group-hover:opacity-100">
                                     <Camera size={18} className="text-white" />
                                 </div>

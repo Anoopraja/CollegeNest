@@ -392,6 +392,8 @@ const Colleges = () => {
                         <img
                           src={selected.logo || selected.image || "/default-college.jpg"}
                           alt={selected.name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-10 h-10 rounded-lg object-cover bg-white"
                         />
 
@@ -630,6 +632,7 @@ const Colleges = () => {
                       src={college.image || "/default-college.jpg"}
                       alt={college.name}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
 

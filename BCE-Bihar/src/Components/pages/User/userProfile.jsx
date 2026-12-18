@@ -287,6 +287,8 @@ function Profile() {
                   <img
                     src={avatarUrl}
                     alt={profile.username || "Profile"}
+                    loading="lazy"
+                    decoding="async"
                     className="h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32"
                   />
                 </div>
