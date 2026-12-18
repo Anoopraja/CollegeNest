@@ -31,15 +31,21 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-2.5 mt-4">
-              <button className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
-                f
+              <button 
+              onClick={() => window.open('https://www.instagram.com/ur.anoop//', '_blank')}
+              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
+                I
               </button>
 
-              <button className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
+              <button
+              onClick={() => window.open('https://x.com/anooppraja', '_blank')}
+              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
                 X
               </button>
 
-              <button className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
+              <button
+              onClick={() => window.open('https://www.linkedin.com/in/anooplofi/', '_blank')}
+              className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 hover:bg-blue-600 hover:border-blue-600 hover:text-white transition">
                 in
               </button>
             </div>
@@ -57,7 +63,7 @@ const Footer = () => {
                 to="/"> <li className="hover:text-blue-500 transition">
                   Home
                 </li></NavLink>
-              <NavLink to="/colleges">
+              <NavLink to="/college">
                 <li className="hover:text-blue-500 transition pt-1 pb-1">
                   Colleges
                 </li>
