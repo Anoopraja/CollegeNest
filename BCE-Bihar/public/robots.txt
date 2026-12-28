@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://collegenest.anooplofi.me/sitemap.xml

@@ -4,6 +4,7 @@ import Footer from './Components/Footer'
 import { Route, Routes } from 'react-router-dom'
 // import AdminLogin from './Components/pages/AdminLogin'
 import ScrollToTop from './scrollTop'
+import Seo from './Components/Seo'
 
 const Hero = lazy(() => import('./Components/Hero'))
 const Community = lazy(() => import('./Components/pages/Community'))
@@ -26,27 +27,28 @@ function App() {
   return (
     <>
     <ScrollToTop />
+    <Seo />
      <Navbar />
       <Suspense fallback={<div className="min-h-screen bg-white" aria-label="Loading page" />}>
       <Routes>
-        <Route path='/user/login' element={<Login />} />
-        <Route path='/user/register' element={<Signup />} />
+        <Route path='/user/login' element={<main><Login /></main>} />
+        <Route path='/user/register' element={<main><Signup /></main>} />
         {/* <Route path='/admin/login' element={<AdminLogin/>} /> */}
         <Route index element={<Hero />} />
         <Route path='/college' element={<Colleges />} />
-        <Route path="/college/:id" element={<CollegeInfo />} />
-        <Route path='/community' element={<Community />} />
-        <Route path="/community/:id" element={<ChatLive />} />
-        <Route path='/contact' element={<Contact />} />
-        <Route path='/counselling' element={<Counselling />} />
-        <Route path='/roadmap' element={<Roadmap />} />
+        <Route path="/college/:id" element={<main><CollegeInfo /></main>} />
+        <Route path='/community' element={<main><Community /></main>} />
+        <Route path="/community/:id" element={<main><ChatLive /></main>} />
+        <Route path='/contact' element={<main><Contact /></main>} />
+        <Route path='/counselling' element={<main><Counselling /></main>} />
+        <Route path='/roadmap' element={<main><Roadmap /></main>} />
         <Route path='/skills' element={<Skills />} />
         <Route path='/syllabus' element={<Syllabus />} />
-        <Route path='/chat' element={<ChatLive />} />
+        <Route path='/chat' element={<main><ChatLive /></main>} />
         <Route path='/user/profile/:id' element={<Profile />} />
         {/* <Route path='/admin' element={<AdminProfile />} /> */}
-        <Route path='/admin/profile/:id' element={<AdminProfile />} />
-        <Route path='/wheretostudy' element={<WhereToStudy />} />
+        <Route path='/admin/profile/:id' element={<main><AdminProfile /></main>} />
+        <Route path='/wheretostudy' element={<main><WhereToStudy /></main>} />
       </Routes>
       </Suspense>
       <Footer />
